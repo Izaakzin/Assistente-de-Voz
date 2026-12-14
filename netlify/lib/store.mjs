@@ -1,14 +1,9 @@
 // Armazenamento persistente gratuito: Netlify Blobs (chave/valor JSON).
 // Nos testes, defina globalThis.__JARVIS_STORE__ = { get(key,{type}), setJSON(key,v), delete(key) }.
-let _store;
-
 async function store() {
   if (globalThis.__JARVIS_STORE__) return globalThis.__JARVIS_STORE__;
-  if (!_store) {
-    const { getStore } = await import("@netlify/blobs");
-    _store = getStore({ name: "jarvis", consistency: "strong" });
-  }
-  return _store;
+  const { getStore } = await import("@netlify/blobs");
+  return getStore({ name: "jarvis", consistency: "strong" });
 }
 
 const clone = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
